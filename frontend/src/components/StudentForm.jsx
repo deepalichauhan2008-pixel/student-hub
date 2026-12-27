@@ -5,7 +5,7 @@ const empty = { fullName:'', rollNumber:'', email:'', phone:'', course:'', semes
 export default function StudentForm({ initial, onClose, onSave, busy }) {
   const [form,setForm] = useState(empty);
   useEffect(() => setForm(initial ? { ...initial, semester:String(initial.semester), admissionYear:String(initial.admissionYear) } : empty), [initial]);
-  const change = e => setForm(old => ({ ...old, [e.target.name]:e.target.value }));
+  const change = e => setForm(prev => ({ ...prev, [e.target.name]:e.target.value }));
   const submit = e => { e.preventDefault(); onSave({ ...form, semester:Number(form.semester), admissionYear:Number(form.admissionYear) }); };
   return <div className="modal-backdrop" onMouseDown={e=>e.target===e.currentTarget&&onClose()}>
     <form className="modal" onSubmit={submit}>
